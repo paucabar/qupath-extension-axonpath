@@ -84,7 +84,7 @@ public class QuantificationTools {
                     .anyMatch(it -> it.getPathClass() == PathClass.getInstance("InnerCylinder"));
 
             double fibreArea = fibre.getROI().getScaledArea(pixelWidth, pixelHeight);
-            double fibreCircularity = RoiTools.getCircularity(fibre.getROI());
+            double fibreCircularity = OutlineTools.getCircularity(fibre.getROI());
             double fibreSolidity = fibre.getROI().getSolidity();
 
             double axonArea = 0;
@@ -102,7 +102,7 @@ public class QuantificationTools {
                     innerCylinderArea += icArea;
                     try (var ml = innerCylinder.getMeasurementList()) {
                         ml.put("Area", icArea);
-                        ml.put("Circularity", RoiTools.getCircularity(innerCylinder.getROI()));
+                        ml.put("Circularity", OutlineTools.getCircularity(innerCylinder.getROI()));
                         ml.put("Solidity", innerCylinder.getROI().getSolidity());
                     }
                     innerCylinder.getMetadata().put("Parent Fibre ID", fibreId);
@@ -115,7 +115,7 @@ public class QuantificationTools {
                         axonCount++;
                         try (var ml = axon.getMeasurementList()) {
                             ml.put("Area", aArea);
-                            ml.put("Circularity", RoiTools.getCircularity(axon.getROI()));
+                            ml.put("Circularity", OutlineTools.getCircularity(axon.getROI()));
                             ml.put("Solidity", axon.getROI().getSolidity());
                         }
                         axon.getMetadata().put("Parent Fibre ID", fibreId);
@@ -132,7 +132,7 @@ public class QuantificationTools {
                     axonCount++;
                     try (var ml = axon.getMeasurementList()) {
                         ml.put("Area", aArea);
-                        ml.put("Circularity", RoiTools.getCircularity(axon.getROI()));
+                        ml.put("Circularity", OutlineTools.getCircularity(axon.getROI()));
                         ml.put("Solidity", axon.getROI().getSolidity());
                     }
                     axon.getMetadata().put("Parent Fibre ID", fibreId);

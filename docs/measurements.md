@@ -45,7 +45,7 @@ Stored on each **Fibre** object.
 | Measurement | Unit | Definition |
 |---|---|---|
 | `Fibre Area` | µm² | Area of the fibre |
-| `Fibre Circularity` | – | 4π × area / perimeter². 1 for a perfect circle, lower for elongated or irregular shapes |
+| `Fibre Circularity` | – | 4π × area / perimeter² (see [Circularity](#circularity)). 1 for a perfect circle, lower for elongated or irregular shapes |
 | `Fibre Solidity` | – | Area / convex hull area. 1 for convex shapes, lower for indented shapes |
 | `Axon Area` | µm² | Total area of all axons in the fibre |
 | `Axon Count` | – | Number of axons in the fibre |
@@ -108,6 +108,19 @@ to the fibre table (matching the fibre's `Object ID`).
 
 After [3D tracing](tracing.md), each traced fibre and all objects inside it get an **`Axon ID`**
 measurement. Fibres on different z-slices with the same `Axon ID` belong to the same axon.
+
+## Circularity
+
+Segmented objects have outlines that follow the pixel edges, like a staircase. The length of such an
+outline overestimates the perimeter: a circle would get a circularity of about 0.62 instead of 1. For
+these outlines, AxonPath measures the perimeter on a smoothed copy of the outline. On test ellipses the
+result is within about 3% of the true value. The outline itself, and every other measurement, is
+unchanged. Outlines without pixel steps, such as hand-drawn ones, are measured as they are.
+
+AxonPath 0.1.2 and earlier did not correct for this, so their circularity values are lower and **cannot
+be compared** with those of later versions. To update the values of existing objects, use
+[Review & Edit](review-and-edit.md) and recompute the measurements. The circularity shown by QuPath's own
+shape features is not corrected either.
 
 ## G-ratios
 
